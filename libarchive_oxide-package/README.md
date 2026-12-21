@@ -2,45 +2,26 @@
 
 Offline, bounded software-package inspection for `libarchive_oxide`.
 
-The crate owns ecosystem rules while `libarchive_oxide` supplies archive
-entries. `PackageInspector` reports structural conformance. `PackageVerifier`
-returns integrity, signature validity, and issuer trust as independent
-dimensions; `not-evaluated` is never presented as success, and no API performs
-implicit network access.
+The crate owns ecosystem rules while `libarchive_oxide` supplies archive entries.
+`PackageInspector` reports structural conformance.
+`PackageVerifier` returns integrity, signature validity, and issuer trust as independent dimensions; `not-evaluated` is never presented as success, and no API performs implicit network access.
 
 Implemented structural profiles include Debian deb, RPM payloads, JAR, NuGet,
-Wheel, EPUB, Android APK, IPA, MSIX, and Alpine APK v2. Alpine and Android APK
-use the unambiguous IDs `alpine-apk` and `android-apk`. JAR SHA-2 manifest
-digests and Wheel `RECORD` hashes and sizes are verified over streamed entry
-bytes. JAR and Android APK v1 signatures additionally verify the `.SF`
-whole-manifest, main-attributes, and individual-section SHA-2 digests over the
-specification's exact folded-line bytes, every CMS `SignedData` signer and
-signed `messageDigest`, and expose the SHA-256 fingerprint of each verified
-signer certificate. Section digests are used as the specified fallback when
-another signer has changed the manifest, while APK v1 additionally requires
-every signer to cover every payload entry. Android APK v2/v3 verifies bounded
-Signing Block RSA-PSS, RSA-PKCS#1, and P-256/P-384 ECDSA-with-SHA-256
-signatures. It streams the specification's 1 MiB chunked SHA-256/SHA-512
-digests and the 4 KiB salted fs-verity SHA-256 tree over the virtual APK outside
-the Signing Block, including the required EOCD central-directory offset
-rewrite. Standard and fs-verity records may coexist, and every digest kind
-selected by the authenticated SDK-range policy is compared. The AOSP
-platform-range policy is applied to each signer: standard algorithms start at Android
-N, fs-verity algorithms at Android P, the strongest record at each represented
-introduction level is selected, and every selected signature must verify.
-Authenticated APK v1
-`X-Android-APK-Signed` metadata is also enforced so removing a required v2/v3
-block cannot downgrade a verified v1 package. When v1 and v2/v3 coexist, every
-detected scheme is evaluated and a valid scheme cannot hide another scheme's
-invalid, unsupported, or unevaluated result.
+Wheel, EPUB, Android APK, IPA, MSIX, and Alpine APK v2.
+Alpine and Android APK use the unambiguous IDs `alpine-apk` and `android-apk`.
+JAR SHA-2 manifest digests and Wheel `RECORD` hashes and sizes are verified over streamed entry bytes.
+JAR and Android APK v1 signatures additionally verify the `.SF` whole-manifest, main-attributes, and individual-section SHA-2 digests over the specification's exact folded-line bytes, every CMS `SignedData` signer and signed `messageDigest`, and expose the SHA-256 fingerprint of each verified signer certificate.
+Section digests are used as the specified fallback when another signer has changed the manifest, while APK v1 additionally requires every signer to cover every payload entry.
+Android APK v2/v3 verifies bounded Signing Block RSA-PSS, RSA-PKCS#1, and P-256/P-384 ECDSA-with-SHA-256 signatures.
+It streams the specification's 1 MiB chunked SHA-256/SHA-512 digests and the 4 KiB salted fs-verity SHA-256 tree over the virtual APK outside the Signing Block, including the required EOCD central-directory offset rewrite.
+Standard and fs-verity records may coexist, and every digest kind selected by the authenticated SDK-range policy is compared.
+The AOSP platform-range policy is applied to each signer: standard algorithms start at Android N, fs-verity algorithms at Android P, the strongest record at each represented introduction level is selected, and every selected signature must verify.
+Authenticated APK v1 `X-Android-APK-Signed` metadata is also enforced so removing a required v2/v3 block cannot downgrade a verified v1 package.
+When v1 and v2/v3 coexist, every detected scheme is evaluated and a valid scheme cannot hide another scheme's invalid, unsupported, or unevaluated result.
 
 APK v3 proof-of-rotation version 1 verifies at most 64 lineage certificates:
-each predecessor certificate and declared algorithm must authenticate the next
-level, duplicate certificates are rejected, and the terminal certificate must
-be the active signer. v3/v3.1 targeted signers additionally enforce
-authenticated SDK ranges, contiguous release/development boundaries, the
-rotation-min-SDK stripping attribute, mandatory v3/v3.1 coexistence, and
-lineage-prefix extension across the rotation boundary.
+each predecessor certificate and declared algorithm must authenticate the next level, duplicate certificates are rejected, and the terminal certificate must be the active signer.
+v3/v3.1 targeted signers additionally enforce authenticated SDK ranges, contiguous release/development boundaries, the rotation-min-SDK stripping attribute, mandatory v3/v3.1 coexistence, and lineage-prefix extension across the rotation boundary.
 `AndroidApkRotationReport` exposes signer ranges, development markers,
 certificate fingerprints, flags, and signature-algorithm IDs without turning
 lineage ancestors into trust roots.
