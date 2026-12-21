@@ -1,44 +1,32 @@
 # libarchive_oxide
 
-[![crates.io](https://img.shields.io/crates/v/libarchive_oxide.svg)](https://crates.io/crates/libarchive_oxide)
-[![docs.rs](https://img.shields.io/docsrs/libarchive_oxide.svg)](https://docs.rs/libarchive_oxide)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-[![unsafe: forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
+[![crates.io](https://img.shields.io/crates/v/libarchive_oxide.svg)](https://crates.io/crates/libarchive_oxide) [![docs.rs](https://img.shields.io/docsrs/libarchive_oxide.svg)](https://docs.rs/libarchive_oxide) [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license) [![unsafe: forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
 
-Safe-Rust archive detection, compression, extraction, and creation over
-[`libarchive_oxide-core`](https://crates.io/crates/libarchive_oxide-core).
+Safe-Rust archive detection, compression, extraction, and creation over [`libarchive_oxide-core`](https://crates.io/crates/libarchive_oxide-core).
 
 The crate supports tar, cpio, ar, ZIP/ZIP64 (including Deflate64 read),
-optional 7z coder graphs, ISO 9660, read-only UDF 1.02–2.60 with bounded
-Metadata, Sparable, Metadata-over-Sparable, and Virtual/VAT Partition
-translation, and
-sequential read-only WARC 1.0/1.1 with format-specific limits. Outer filters are
-gzip, bzip2, zstd, xz, and LZ4 frame in both directions, plus read-only Unix
-`compress(1)` / `.Z` LZW and strict concatenated lzip/LZMA. The crate forbids
-unsafe code; its default `portable-codecs` profile is dependency-gated to
-C/FFI-free backends across sync and async adapters. See the repository's
-[support matrix](https://github.com/P4suta/libarchive_oxide/blob/main/docs/support-matrix.md)
-for method- and metadata-level details.
+optional 7z coder graphs, ISO 9660, read-only UDF 1.02–2.60 with bounded Metadata, Sparable, Metadata-over-Sparable, and Virtual/VAT Partition translation, and sequential read-only WARC 1.0/1.1 with format-specific limits.
+Outer filters are gzip, bzip2, zstd, xz, and LZ4 frame in both directions, plus read-only Unix `compress(1)` / `.Z` LZW and strict concatenated lzip/LZMA.
+The crate forbids unsafe code; its default `portable-codecs` profile is dependency-gated to C/FFI-free backends across sync and async adapters.
+See the repository's [support matrix](https://github.com/P4suta/libarchive_oxide/blob/main/docs/support-matrix.md) for method- and metadata-level details.
 
-This project is independent of the upstream libarchive project. It is not a
-binding.
+This project is independent of the upstream libarchive project.
+It is not a binding.
 
-On `wasm32-wasip1`, the flagship exposes streaming and seekable inspection
-readers plus portable formats/codecs. Host-filesystem extraction, spooling,
-OCI application/creation, and Tokio adapters are intentionally absent from
-that target; CI compiles this inspection-only surface on stable Rust.
+On `wasm32-wasip1`, the flagship exposes streaming and seekable inspection readers plus portable formats/codecs.
+Host-filesystem extraction, spooling,
+OCI application/creation, and Tokio adapters are intentionally absent from that target; CI compiles this inspection-only surface on stable Rust.
 
 ## High-level engine
 
 `ArchiveSession::plan` validates the complete destination set before apply.
-Unix keeps byte-exact case-sensitive path identity. Windows rejects reserved
-devices, ADS and trailing-dot/space spellings, and classifies case-insensitive
-or NFC/NFD aliases as typed destination collisions before payload publication.
+Unix keeps byte-exact case-sensitive path identity.
+Windows rejects reserved devices, ADS and trailing-dot/space spellings, and classifies case-insensitive or NFC/NFD aliases as typed destination collisions before payload publication.
 
-`ArchiveEngine` opens a bounded immutable snapshot and provides session-bound
-inspection, planning, application, and creation. Plans cannot be serialized,
-cloned, replayed, or applied to another session. Use the session event API
-instead of collected inspection for huge entry sets.
+`ArchiveEngine` opens a bounded immutable snapshot and provides session-bound inspection, planning, application, and creation.
+Plans cannot be serialized,
+cloned, replayed, or applied to another session.
+Use the session event API instead of collected inspection for huge entry sets.
 
 ```rust
 use std::io::Read;
