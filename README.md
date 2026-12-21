@@ -21,6 +21,13 @@ oxarchive capabilities --json
 
 [Read the documentation](docs/README.md).
 
+## Contact
+
+Report bugs and request features in [GitHub Issues](https://github.com/P4suta/libarchive_oxide/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/P4suta/libarchive_oxide/discussions).
+For private inquiries or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
+Follow the [security policy](SECURITY.md) to report a vulnerability.
+
 ## License
 
 Licensed under either license:
