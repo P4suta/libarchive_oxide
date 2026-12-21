@@ -41,31 +41,23 @@ fn inspect(input: impl Read) -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`ArchiveEngine::open(input)` is streaming. Snapshot-backed inspection,
-planning, and application use the explicit `prepare(input)` convenience or
-`PreparedArchive::spool` plus `open_prepared`.
+`ArchiveEngine::open(input)` is streaming.
+Snapshot-backed inspection,
+planning, and application use the explicit `prepare(input)` convenience or `PreparedArchive::spool` plus `open_prepared`.
 
-Authenticated ZIP/7z inspection uses the equally explicit
-`prepare_with_password(input, SecretBytes)` or
-`open_prepared_with_password(prepared, SecretBytes)` path. The session retains
-the redacted, zeroizing password across `rewind`, which is required by
-inspect/plan/apply, and rejects it for formats that cannot consume it. This
-password path does not add spooling to ordinary `open(input)`.
+Authenticated ZIP/7z inspection uses the equally explicit `prepare_with_password(input, SecretBytes)` or `open_prepared_with_password(prepared, SecretBytes)` path.
+The session retains the redacted, zeroizing password across `rewind`, which is required by inspect/plan/apply, and rejects it for formats that cannot consume it.
+This password path does not add spooling to ordinary `open(input)`.
 
-With feature `aes`, `ArchiveEngine::create_with_password` and
-`StreamingArchiveBuilder::with_engine_and_password` create streaming WinZip
-AES-256 AE-2 ZIP output. They reject non-ZIP formats and outer filters before
-writing bytes.
+With feature `aes`, `ArchiveEngine::create_with_password` and `StreamingArchiveBuilder::with_engine_and_password` create streaming WinZip AES-256 AE-2 ZIP output.
+They reject non-ZIP formats and outer filters before writing bytes.
 
 Signatureless raw streams are intentionally excluded from automatic detection.
-Use `ArchiveEngine::new().open_with_format(input, FormatId::Raw)` or
-`ArchiveReader::with_format` to expose the decoded bytes as one bounded file
-entry named `data`.
+Use `ArchiveEngine::new().open_with_format(input, FormatId::Raw)` or `ArchiveReader::with_format` to expose the decoded bytes as one bounded file entry named `data`.
 
-WARC records are exposed as regular-file entries over their exact content
-blocks. Validated, case-insensitive named fields remain available as `warc`
-metadata extensions. A sequence prefix makes paths collision-free even when
-record IDs repeat; oversized or absent IDs use the sequence-only fallback.
+WARC records are exposed as regular-file entries over their exact content blocks.
+Validated, case-insensitive named fields remain available as `warc` metadata extensions.
+A sequence prefix makes paths collision-free even when record IDs repeat; oversized or absent IDs use the sequence-only fallback.
 
 ## Low-level example
 
@@ -112,48 +104,41 @@ See [docs.rs](https://docs.rs/libarchive_oxide) and [`examples`](examples/).
 
 `--no-default-features` retains uncompressed formats and zip store mode.
 
-The default portable graph is CI-checked to require Rust backends and exclude
-codec C/FFI packages. The native profile is separately checked to select libz,
-libbz2, libzstd, liblzma, and liblz4. Both markers can be compiled together;
+The default portable graph is CI-checked to require Rust backends and exclude codec C/FFI packages.
+The native profile is separately checked to select libz,
+libbz2, libzstd, liblzma, and liblz4.
+Both markers can be compiled together;
 `BackendPreference` selects the implementation at runtime.
 
-Sequential, seek, futures-io, and Tokio adapters all drive the same archive
-state machines. Seek variants are named `SeekArchive*`, `AsyncSeekArchive*`,
-and `TokioSeekArchive*`. Filesystem extraction is deliberately separate from
-those transports: explicitly prepare an immutable snapshot, create a
-session-bound plan with the root `Policy`, then call `apply` or
-`apply_with_adapter`. Archive-level properties can be supplied before the
-first entry with `set_archive_metadata`.
+Sequential, seek, futures-io, and Tokio adapters all drive the same archive state machines.
+Seek variants are named `SeekArchive*`, `AsyncSeekArchive*`,
+and `TokioSeekArchive*`.
+Filesystem extraction is deliberately separate from those transports: explicitly prepare an immutable snapshot, create a session-bound plan with the root `Policy`, then call `apply` or `apply_with_adapter`.
+Archive-level properties can be supplied before the first entry with `set_archive_metadata`.
 
-Immutable remote or application-owned ZIP, 7z, ISO, UDF, and CAB objects can
-implement object-safe `advanced::ReadAt` or feature-gated
-`advanced::AsyncRangeSource`. The adapters require a validated stable opaque
-identity, revalidate it around I/O, enforce encoded-source and read-ahead
-budgets, report exact request/byte metrics, and continue to use the same
-`SeekArchiveReader` parser without an implicit spool. For a multi-cabinet CAB,
-`advanced::CabVolumeReader` (or `advanced::CabVolumeProvider` in a registry)
-consumes a bounded application-owned `advanced::VolumeSet`;
-`advanced::VolumeId` maps directly to the expected CAB `iCabinet`. Resolution
-is explicit through `advanced::VolumeResolver`: the crate never follows CAB
-names or performs network access. SDK-specific HTTP/S3/GCS/Azure adapters
-remain outside this crate; see the
-[`range_source` example](examples/range_source.rs).
+Immutable remote or application-owned ZIP, 7z, ISO, UDF, and CAB objects can implement object-safe `advanced::ReadAt` or feature-gated `advanced::AsyncRangeSource`.
+The adapters require a validated stable opaque identity, revalidate it around I/O, enforce encoded-source and read-ahead budgets, report exact request/byte metrics, and continue to use the same `SeekArchiveReader` parser without an implicit spool.
+For a multi-cabinet CAB,
+`advanced::CabVolumeReader` (or `advanced::CabVolumeProvider` in a registry) consumes a bounded application-owned `advanced::VolumeSet`;
+`advanced::VolumeId` maps directly to the expected CAB `iCabinet`.
+Resolution is explicit through `advanced::VolumeResolver`: the crate never follows CAB names or performs network access.
+SDK-specific HTTP/S3/GCS/Azure adapters remain outside this crate; see the [`range_source` example](examples/range_source.rs).
 
 Metadata construction validates encoded paths, timestamps, sparse extents,
-checksum algorithms, and cross-field link/layout rules. Everyday I/O methods
-return the root `Error`; low-level sans-I/O errors, providers, registries,
+checksum algorithms, and cross-field link/layout rules.
+Everyday I/O methods return the root `Error`; low-level sans-I/O errors, providers, registries,
 events, and range sources are grouped under `advanced`.
 
 MSRV: Rust 1.88.
 
 ## Security
 
-All readers use finite [`Limits`](https://docs.rs/libarchive_oxide-core/latest/libarchive_oxide_core/struct.Limits.html)
-by default. Filesystem extraction uses a directory capability, atomic regular-file
-commit, and a deny-by-default policy for traversal, links, and special files. See the
-[security policy](https://github.com/P4suta/libarchive_oxide/blob/main/SECURITY.md).
+All readers use finite [`Limits`](https://docs.rs/libarchive_oxide-core/latest/libarchive_oxide_core/struct.Limits.html) by default.
+Filesystem extraction uses a directory capability, atomic regular-file commit, and a deny-by-default policy for traversal, links, and special files.
+See the [security policy](https://github.com/P4suta/libarchive_oxide/blob/main/SECURITY.md).
+
+See the [project contacts](https://github.com/P4suta/libarchive_oxide#contact) for bug reports, feature requests, and private inquiries.
 
 ## License
 
-Licensed under either [MIT](LICENSES/MIT.txt) or
-[Apache-2.0](LICENSES/Apache-2.0.txt), at your option.
+Licensed under either [MIT](LICENSES/MIT.txt) or [Apache-2.0](LICENSES/Apache-2.0.txt), at your option.
