@@ -13,7 +13,7 @@ feature-depth = 1
 
 [advisories]
 version = 2
-db-path = "target/advisory-dbs"
+db-path = ".cache/advisory-dbs"
 yanked = "deny"
 ignore = []
 
@@ -21,20 +21,16 @@ ignore = []
 version = 2
 confidence-threshold = 0.93
 allow = [
-    "MIT",
-    # ppmd-rust is dual MIT-0 OR CC0-1.0; accept the attribution-compatible
-    # MIT-0 branch used by the bounded 7z PPMd7 adapter.
-    "MIT-0",
-    "Apache-2.0",
-    "Apache-2.0 WITH LLVM-exception",
-    "BSD-3-Clause",
-    "bzip2-1.0.6",
-    # ring and its untrusted parser dependency use the short permissive ISC
-    # license for their bounded CMS signature-verification implementation.
-    "ISC",
-    "Unicode-3.0",
-    "Unlicense",
-    "Zlib",
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-3-Clause",
+  "bzip2-1.0.6",
+  "ISC",
+  "Unicode-3.0",
+  "Unlicense",
+  "Zlib",
 ]
 
 [bans]
@@ -47,21 +43,12 @@ workspace-default-features = "allow"
 external-default-features = "allow"
 deny = [{ name = "openssl" }, { name = "openssl-sys" }]
 skip = [
-    # cap-std 4 pulls io-lifetimes v2 through fs-set-times while its current
-    # io-extras path uses v3. Both are internal compatibility layers.
-    { crate = "io-lifetimes@2.0.4", reason = "transitive cap-std compatibility split; no workspace crate uses this API" },
-    # cms and x509-cert use DER 0.7 and const-oid 0.9.
-    # digest 0.11 uses const-oid 0.10.
-    { crate = "const-oid@0.9.6", reason = "bounded CMS/X.509 parser is on DER 0.7 while the workspace digest family independently uses const-oid 0.10" },
-    # ring 0.17 intentionally retains getrandom 0.2 for its audited platform
-    # entropy boundary; build tooling and current archive dependencies use 0.4.
-    { crate = "getrandom@0.2.17", reason = "ring entropy compatibility line is independent of the workspace getrandom 0.4 consumers" },
+  { crate = "io-lifetimes@2.0.4", reason = "transitive cap-std compatibility split; no workspace crate uses this API" },
+  { crate = "const-oid@0.9.6", reason = "bounded CMS/X.509 parser is on DER 0.7 while the workspace digest family independently uses const-oid 0.10" },
+  { crate = "getrandom@0.2.17", reason = "ring entropy compatibility line is independent of the workspace getrandom 0.4 consumers" },
 ]
 skip-tree = [
-    # The cap-std/tempfile Windows dependency graph spans three windows-sys
-    # release lines. These target bindings do not coexist in one API surface
-    # and are expected to converge only when their upstream crates do.
-    { crate = "windows-sys", reason = "foundational target bindings versioned independently by cap-std and tempfile transitive dependencies" },
+  { crate = "windows-sys", reason = "foundational target bindings versioned independently by cap-std and tempfile transitive dependencies" },
 ]
 
 [sources]
