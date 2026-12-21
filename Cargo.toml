@@ -5,12 +5,12 @@
 [workspace]
 resolver = "2"
 members = [
-    "libarchive_oxide-core",
-    "libarchive_oxide-codecs",
-    "libarchive_oxide",
-    "libarchive_oxide-package",
-    "libarchive_oxide-cli",
-    "xtask",
+  "libarchive_oxide-core",
+  "libarchive_oxide-codecs",
+  "libarchive_oxide",
+  "libarchive_oxide-package",
+  "libarchive_oxide-cli",
+  "xtask",
 ]
 # cargo-fuzz requires nightly and a sanitizer runtime.
 exclude = ["fuzz"]
@@ -21,7 +21,7 @@ edition = "2024"
 # Workspace-wide floor required by the audited compcol Quantum decoder.
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
-authors = ["Yasunobu Sakashita <crates.tank733@slmails.com>"]
+authors = ["Yasunobu Sakashita"]
 repository = "https://github.com/P4suta/libarchive_oxide"
 homepage = "https://github.com/P4suta/libarchive_oxide"
 
