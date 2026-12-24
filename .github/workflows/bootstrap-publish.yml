@@ -54,7 +54,7 @@ jobs:
           ref: ${{ github.sha }}
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
 
       - name: require the temporary crates.io token
         shell: bash
