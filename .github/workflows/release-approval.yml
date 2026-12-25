@@ -17,7 +17,7 @@ permissions:
 jobs:
   release-approved:
     name: release-approved label
-    if: github.repository == 'P4suta/libarchive_oxide'
+    if: github.repository_id == '1305286657'
     runs-on: ubuntu-latest
     steps:
       - name: Allow ordinary pull requests
