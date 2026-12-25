@@ -100,6 +100,6 @@ Microsoft MSIX SDK fixtures cover stored/deflated and multi-block inputs.
 The encrypted/delta 2015 and 2017 BlockMap vocabularies are a typed `unsupported` result rather than being parsed as the implemented 2010 vocabulary.
 `AppxSignature.p7x` is detected but its CMS signature remains `not-evaluated`; signature detection by itself never produces cryptographic success.
 
-See the [project contacts](https://github.com/P4suta/libarchive_oxide#contact) for bug reports, feature requests, and private inquiries.
+See the [project contacts](https://github.com/34dipity/libarchive_oxide#contact) for bug reports, feature requests, and private inquiries.
 
 Licensed under either MIT or Apache-2.0, at your option.

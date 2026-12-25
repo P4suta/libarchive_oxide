@@ -14,8 +14,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-homepage: "https://github.com/P4suta/libarchive_oxide"
-main_repo: "https://github.com/P4suta/libarchive_oxide.git"
+homepage: "https://github.com/34dipity/libarchive_oxide"
+main_repo: "https://github.com/34dipity/libarchive_oxide.git"
 primary_contact: "crates.tank733@slmails.com"
 language: rust
 fuzzing_engines:
@@ -24,4 +24,4 @@ sanitizers:
   - address
 architectures:
   - x86_64
-help_url: "https://github.com/P4suta/libarchive_oxide/blob/main/fuzz/README.md"
+help_url: "https://github.com/34dipity/libarchive_oxide/blob/main/fuzz/README.md"

@@ -27,7 +27,7 @@ zip/7z/ISO, sync and async I/O adapters, explicit spooling, and capability-based
 
 MSRV: Rust 1.88.
 
-See the [project contacts](https://github.com/P4suta/libarchive_oxide#contact) for bug reports, feature requests, and private inquiries.
+See the [project contacts](https://github.com/34dipity/libarchive_oxide#contact) for bug reports, feature requests, and private inquiries.
 
 ## License
 

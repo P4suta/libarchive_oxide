@@ -21,7 +21,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 RUN git clone --depth 1 \
-    https://github.com/P4suta/libarchive_oxide.git \
+    https://github.com/34dipity/libarchive_oxide.git \
     "$SRC/libarchive_oxide"
 
 WORKDIR "$SRC/libarchive_oxide"

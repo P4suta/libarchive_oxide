@@ -397,8 +397,6 @@ jobs:
           jq -e --argjson expected_count 14 --arg expected_result "$EXPECTED_RESULT" \
             -f .github/required-results.jq <<< "$RESULTS"
 
-  # The one status check branch protection requires,
-  # named the same in every P4suta repository.
   # Both the portable gate and the phase summary must succeed.
   required:
     name: required
