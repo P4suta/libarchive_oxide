@@ -5,8 +5,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/P4suta/libarchive_oxide/security/advisories/new
+    url: https://github.com/34dipity/libarchive_oxide/security/advisories/new
     about: Please report security issues privately via GitHub's private reporting, not as a public issue. See SECURITY.md.
   - name: Question / discussion
-    url: https://github.com/P4suta/libarchive_oxide/discussions
+    url: https://github.com/34dipity/libarchive_oxide/discussions
     about: For usage questions and open-ended discussion, use Discussions.

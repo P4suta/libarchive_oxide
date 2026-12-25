@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>P4suta/renovate-config"],
+  "extends": ["github>34dipity/renovate-config"],
   "packageRules": [
     {
       "description": "Keep the Base64 line used by pem 3 until the certificate libraries support pem 4.",
