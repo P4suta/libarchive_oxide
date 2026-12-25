@@ -5,7 +5,7 @@ Read and write archives with a Rust library and command-line tool.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/libarchive_oxide.git
+git clone https://github.com/34dipity/libarchive_oxide.git
 cd libarchive_oxide
 mise install rust
 mise x -- cargo install --path libarchive_oxide-cli --locked
@@ -23,8 +23,8 @@ oxarchive capabilities --json
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/libarchive_oxide/issues).
-Ask usage questions in [GitHub Discussions](https://github.com/P4suta/libarchive_oxide/discussions).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/libarchive_oxide/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/34dipity/libarchive_oxide/discussions).
 For private inquiries or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
 Follow the [security policy](SECURITY.md) to report a vulnerability.
 

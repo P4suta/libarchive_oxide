@@ -11,7 +11,7 @@ The `libarchive_oxide-package` crate checks software-package structure and integ
 The repository pins Rust in `mise.toml` and `rust-toolchain.toml`.
 
 ```sh
-git clone https://github.com/P4suta/libarchive_oxide.git
+git clone https://github.com/34dipity/libarchive_oxide.git
 cd libarchive_oxide
 mise install rust
 mise x -- cargo install --path libarchive_oxide-cli --locked
@@ -68,4 +68,4 @@ The source uses the [Massachusetts Institute of Technology license](../LICENSES/
 Some Cabinet reference fixtures have [their own license](../LICENSES/LGPL-2.1-or-later.txt).
 `REUSE.toml` records their attribution and license.
 
-[Original project overview](https://github.com/P4suta/libarchive_oxide/blob/4b42387e3e66e02ae7d9383e707559a3857ae797/README.md).
+[Original project overview](https://github.com/34dipity/libarchive_oxide/blob/4b42387e3e66e02ae7d9383e707559a3857ae797/README.md).
